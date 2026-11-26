@@ -1,0 +1,132 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.hero-header {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7)), url("image/digital-cybersecurity-shield-network-background.jpg");
+    background-size: cover;
+    background-position: center;
+    color: wheat;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 200px;
+}
+
+.banner_container {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 20px 60px;
+}
+
+.manu {
+    display: flex;
+    list-style: none;
+    gap: 50px;
+
+}
+
+.manu a {
+    text-decoration: none;
+    color: wheat;
+
+}
+
+.react-btn {
+    padding: 8px;
+    border: 2px solid rgba(211, 118, 3, 0.504);
+    color: brown;
+    background-color: chocolate;
+    /* margin-left: 70px;
+    margin-top: 20px; */
+    margin: 20px 0px 0px 70px;
+
+}
+.react-btn a{
+    text-decoration: none;
+    color: wheat;
+}
+#p1{
+    color: orange;
+    margin-bottom: 20px;
+}
+
+.icon-gallery{
+    display: flex;
+    justify-content: space-around;
+    padding-left: 150px;
+    padding-right: 150px;
+    margin-top: 25px;
+}
+/* .services{
+    margin: auto;
+    
+} */
+
+.sercices-heder{
+    text-align: center;
+    padding: 50px 20px
+    /* border:1px solid; */
+}
+.service-items{
+
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap:24px;
+    /* max-width: 1140px; */
+    margin: 0px 100px 0px 100px;
+    padding: 0px 200px 0px 200px;
+    /* margin: 100px; */
+    /* border: 1px solid; */
+
+}
+.service-details{
+    text-align: center;
+    padding: 30px 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+.service-details img{
+    display: block;
+    margin: 0 auto 16px;
+
+}
+.service-details h4{
+    padding-bottom: 30px;
+}
+.service-details p{
+    padding: 0px 40px 0px 40px;
+}
+
+.section-3{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+   margin: 100px 100px 0px 100px;
+}
+.hire-btn{
+  padding: 8px;
+  border: 2px solid saddlebrown;
+  background-color: saddlebrown;
+  border-radius: 8px;
+}
+/* .texts-hire button a{
+    text-decoration: none;
+    color: black;
+   
+    
+} */
+
+.hire-btn a{
+     text-decoration: none;
+    color: wheat;
+}
+.text-color{
+    color: saddlebrown;
+}
