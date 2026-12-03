@@ -1,0 +1,40 @@
+.box{
+    width: 100px;
+    height: 100px;
+    padding: 20px;
+    border: 1px solid gray;
+}
+ .all-box{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+ }
+
+
+
+
+ input{
+    padding: 10px;
+    width: 40%;
+    margin: auto;
+ }
+ .comment-container{
+    
+     width: 100px;
+    height: 100px;
+    padding: 20px;
+    border: 1px solid gray;
+    margin: 10px;
+    
+ }
+ .user{
+      width: 150px;
+    height: 150px;
+    padding: 20px;
+    border: 1px solid gray;
+    margin: 10px;
+ }
+ .user-container{
+    display: flex;
+    justify-content: center;
+ }
