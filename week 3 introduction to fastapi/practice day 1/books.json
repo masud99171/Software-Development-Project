@@ -1,0 +1,212 @@
+{
+	"1": {
+		"title": "Sapiens",
+		"author": "Yuval Noah Harari",
+		"genre": "history",
+		"pages": 443,
+		"rating": 4.8
+	},
+	"2": {
+		"title": "The Alchemist",
+		"author": "Paulo Coelho",
+		"genre": "fiction",
+		"pages": 208,
+		"rating": 4.5
+	},
+	"3": {
+		"title": "A Brief History of Time",
+		"author": "Stephen Hawking",
+		"genre": "science",
+		"pages": 212,
+		"rating": 4.6
+	},
+	"4": {
+		"title": "Atomic Habits",
+		"author": "James Clear",
+		"genre": "self-help",
+		"pages": 320,
+		"rating": 4.9
+	},
+	"5": {
+		"title": "1984",
+		"author": "George Orwell",
+		"genre": "dystopian",
+		"pages": 328,
+		"rating": 4.7
+	},
+	"6": {
+		"title": "Clean Code",
+		"author": "Robert C. Martin",
+		"genre": "programming",
+		"pages": 464,
+		"rating": 4.7
+	},
+	"7": {
+		"title": "The Old Man and the Sea",
+		"author": "Ernest Hemingway",
+		"genre": "classic",
+		"pages": 127,
+		"rating": 4.4
+	},
+	"8": {
+		"title": "Dune",
+		"author": "Frank Herbert",
+		"genre": "sci-fi",
+		"pages": 688,
+		"rating": 4.8
+	},
+	"9": {
+		"title": "Deep Work",
+		"author": "Cal Newport",
+		"genre": "productivity",
+		"pages": 296,
+		"rating": 4.6
+	},
+	"10": {
+		"title": "A Thousand Splendid Suns",
+		"author": "Khaled Hosseini",
+		"genre": "fiction",
+		"pages": 384,
+		"rating": 4.9
+	},
+	"11": {
+		"title": "Grokking Algorithms",
+		"author": "Aditya Bhargava",
+		"genre": "programming",
+		"pages": 256,
+		"rating": 4.7
+	},
+	"12": {
+		"title": "The Silent Patient",
+		"author": "Alex Michaelides",
+		"genre": "thriller",
+		"pages": 336,
+		"rating": 4.3
+	},
+	"13": {
+		"title": "Thinking, Fast and Slow",
+		"author": "Daniel Kahneman",
+		"genre": "psychology",
+		"pages": 499,
+		"rating": 4.6
+	},
+	"14": {
+		"title": "The Hobbit",
+		"author": "J.R.R. Tolkien",
+		"genre": "fantasy",
+		"pages": 310,
+		"rating": 4.8
+	},
+	"15": {
+		"title": "Zero to One",
+		"author": "Peter Thiel",
+		"genre": "business",
+		"pages": 224,
+		"rating": 4.4
+	},
+	"16": {
+		"title": "Crime and Punishment",
+		"author": "Fyodor Dostoevsky",
+		"genre": "classic",
+		"pages": 671,
+		"rating": 4.8
+	},
+	"17": {
+		"title": "Cosmos",
+		"author": "Carl Sagan",
+		"genre": "science",
+		"pages": 365,
+		"rating": 4.9
+	},
+	"18": {
+		"title": "The Psychology of Money",
+		"author": "Morgan Housel",
+		"genre": "finance",
+		"pages": 256,
+		"rating": 4.7
+	},
+	"19": {
+		"title": "To Kill a Mockingbird",
+		"author": "Harper Lee",
+		"genre": "classic",
+		"pages": 281,
+		"rating": 4.8
+	},
+	"20": {
+		"title": "The Pragmatic Programmer",
+		"author": "Andrew Hunt",
+		"genre": "programming",
+		"pages": 352,
+		"rating": 4.8
+	},
+	"21": {
+		"title": "Inferno",
+		"author": "Dan Brown",
+		"genre": "thriller",
+		"pages": 480,
+		"rating": 4.2
+	},
+	"22": {
+		"title": "Man's Search for Meaning",
+		"author": "Viktor E. Frankl",
+		"genre": "philosophy",
+		"pages": 165,
+		"rating": 4.9
+	},
+	"23": {
+		"title": "Neuromancer",
+		"author": "William Gibson",
+		"genre": "sci-fi",
+		"pages": 271,
+		"rating": 4.1
+	},
+	"24": {
+		"title": "Guns, Germs, and Steel",
+		"author": "Jared Diamond",
+		"genre": "history",
+		"pages": 480,
+		"rating": 4.5
+	},
+	"25": {
+		"title": "The Kite Runner",
+		"author": "Khaled Hosseini",
+		"genre": "fiction",
+		"pages": 371,
+		"rating": 4.8
+	},
+	"26": {
+		"title": "Rich Dad Poor Dad",
+		"author": "Robert T. Kiyosaki",
+		"genre": "finance",
+		"pages": 336,
+		"rating": 4.3
+	},
+	"27": {
+		"title": "Harry Potter and the Sorcerer's Stone",
+		"author": "J.K. Rowling",
+		"genre": "fantasy",
+		"pages": 309,
+		"rating": 4.9
+	},
+	"28": {
+		"title": "The Art of War",
+		"author": "Sun Tzu",
+		"genre": "philosophy",
+		"pages": 112,
+		"rating": 4.4
+	},
+	"29": {
+		"title": "Introduction to Algorithms",
+		"author": "Thomas H. Cormen",
+		"genre": "programming",
+		"pages": 1312,
+		"rating": 4.7
+	},
+	"30": {
+		"title": "The Da Vinci Code",
+		"author": "Dan Brown",
+		"genre": "thriller",
+		"pages": 454,
+		"rating": 4.1
+	}
+}
