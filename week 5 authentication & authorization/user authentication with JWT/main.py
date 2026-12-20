@@ -11,21 +11,23 @@ from router.auth import get_current_user
 app = FastAPI()
 
 class todo(BaseModel):
-         id :int
-         title :str
-         description :str = Field(max_length=100)
-         priority : int = Field(gt=0,lt = 6)
-         completed : bool
+    id :int
+    title :str
+    description :str = Field(max_length=100)
+    priority : int = Field(gt=0,lt = 6)
+    completed : bool
 
 class todo_update(BaseModel):
-         title :Optional[str] = Field(default=None)
-         description :Optional[str] = Field(default=None,max_length=100)
-         priority : Optional[int] = Field(default=None,gt=0,lt = 6)
-         completed : Optional[bool] =Field(default=None)
+    title :Optional[str] = Field(default=None)
+    description :Optional[str] = Field(default=None,max_length=100)
+    priority : Optional[int] = Field(default=None,gt=0,lt = 6)
+    completed : Optional[bool] =Field(default=None)
 
 model.base.metadata.create_all(bind=engine)
 app.include_router(auth.router)
 app.include_router(admin.router)
+
+
 
 
 def get_db():
@@ -53,6 +55,32 @@ def a_todo(user : user_dependency,db : db_dependency,todo_id:int):
     if user is None:
         raise HTTPException(status_code=401,detail='Failed Authentication')
      
+@app.get('/')
+def read_todos(user : user_dependency,db: db_dependency):
+    if user is None:
+             raise HTTPException(status_code=401,detail='Failed Authentication')
+    return db.query(todos).filter(todos.owner_id == user.get('id')).all()
+
+
+@app.get('/todo/{todo_id}')
+def a_todo(user : user_dependency,db : db_dependency,todo_id:int):
+     
+    if user is None:
+        raise HTTPException(status_code=401,detail='Failed Authentication')
+     
+    todo= db.query(todos).filter(todos.owner_id == user.get('id')).filter(todos.id == todo_id).first()
+    if todo is not None:
+        return todo
+    else:
+        raise HTTPException(status_code = 404 , detail='to do not found')
+
+
+@app.post('/create')
+def create_todos(user : user_dependency,db: db_dependency , new_todo : todo):
+    if user is None:
+         raise HTTPException(status_code=401,detail='Failed Authentication')
+    
+    todo_model = tod
     todo= db.query(todos).filter(todos.owner_id == user.get('id')).filter(todos.id == todo_id).first()
     if todo is not None:
         return todo
@@ -86,7 +114,7 @@ def update_todo(user : user_dependency,db : db_dependency,todo_id:int,update_tod
     db.commit()
     return 'kaj hoyeche'
 
-
+ 
 @app.delete('/delete/{todo_id}')
 def delete_todo(user : user_dependency,db : db_dependency,todo_id:int):
     if user is None:
