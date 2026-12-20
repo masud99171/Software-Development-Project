@@ -75,17 +75,17 @@ def a_todo(user : user_dependency,db : db_dependency,todo_id:int):
         raise HTTPException(status_code = 404 , detail='to do not found')
 
 
-@app.post('/create')
-def create_todos(user : user_dependency,db: db_dependency , new_todo : todo):
-    if user is None:
-         raise HTTPException(status_code=401,detail='Failed Authentication')
+# @app.post('/create')
+# def create_todos(user : user_dependency,db: db_dependency , new_todo : todo):
+#     if user is None:
+#          raise HTTPException(status_code=401,detail='Failed Authentication')
     
-    todo_model = tod
-    todo= db.query(todos).filter(todos.owner_id == user.get('id')).filter(todos.id == todo_id).first()
-    if todo is not None:
-        return todo
-    else:
-        raise HTTPException(status_code = 404 , detail='to do not found')
+#     todo_model = todo
+#     todo= db.query(todos).filter(todos.owner_id == user.get('id')).filter(todos.id == todo_id).first()
+#     if todo is not None:
+#         return todo
+#     else:
+#         raise HTTPException(status_code = 404 , detail='to do not found')
 
 
 @app.post('/create')
