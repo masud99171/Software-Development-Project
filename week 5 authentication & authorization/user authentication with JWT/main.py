@@ -3,7 +3,7 @@ import model
 from typing import Annotated
 from sqlalchemy.orm import Session
 from database import engine, sessionlocal
-from model import todos
+from model import todos,users
 from pydantic import BaseModel, Field
 from typing import Optional
 from router import auth,admin
@@ -96,6 +96,7 @@ def create_todos(user : user_dependency,db: db_dependency , new_todo : todo):
     todo_model = todos(**new_todo.model_dump(),owner_id = user.get('id'))
     db.add(todo_model)
     db.commit()
+    return "kaj hoye geche"
 
 @app.put('/edit/{todo_id}')
 def update_todo(user : user_dependency,db : db_dependency,todo_id:int,update_todo: todo_update):
@@ -126,3 +127,16 @@ def delete_todo(user : user_dependency,db : db_dependency,todo_id:int):
     db.query(todos).filter(todos.owner_id == user.get('id')).filter(todos.id == todo_id).delete()
     db.commit()
     return 'delete kora hoye geche'
+
+
+
+
+@app.get('/user')
+def read_todos(user : user_dependency,db: db_dependency):
+    if user is None:
+             raise HTTPException(status_code=401,detail='Failed Authentication')
+    print("DEBUG user:", user)
+    print("DEBUG db_user:", db.query(users).filter(users.id == user.get('user_id')).first())
+
+    return db.query(users).filter(users.id == user.get('user_id')).first()
+

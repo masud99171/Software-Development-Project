@@ -9,6 +9,8 @@ from database import sessionlocal
 from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
 from jose import jwt, JWTError
 from datetime import timedelta, datetime, timezone
+from typing import Optional
+
 router = APIRouter()
 
 bcrypt_context = CryptContext(schemes=['bcrypt'], deprecated='auto')
@@ -24,7 +26,20 @@ class create_users(BaseModel):
     last_name: str
     password: str
     role: str
+    phone:str
 
+
+class user_update(BaseModel):
+    email :Optional[str] = Field(default=None)
+    username :Optional[str] = Field(default=None)
+    first_name : Optional[str] = Field(default=None)
+    last_name : Optional[str] =Field(default=None)
+    phone :Optional[str] = Field(default=None)
+
+
+class pass_update(BaseModel):
+    curr_pass : str
+    new_pass : str
 
 def authenticate_user(name, password, db):
     user = db.query(users).filter(users.username == name).first()
@@ -53,7 +68,7 @@ def get_current_user(token: Annotated[str, Depends(OAuth2_bearer)]):
 
         if username is None or user_id is None:
             raise HTTPException(status_code=404, detail="user not found")
-        return {'username': username, 'user_id': user_id, 'role': role}
+        return {'username': username, 'id': user_id, 'role': role}
 
     except JWTError:
         raise HTTPException(status_code=401, detail="Could not validate user")
@@ -68,6 +83,7 @@ def get_db():
 
 
 db_dependency = Annotated[Session, Depends(get_db)]
+user_dependency = Annotated[dict,Depends(get_current_user)]
 
 
 @router.post('/createuser')
@@ -78,7 +94,8 @@ def create_users(db: db_dependency, new_user: create_users):
         first_name=new_user.first_name,
         last_name=new_user.last_name,
         hash_password=bcrypt_context.hash(new_user.password),
-        role=new_user.role
+        role=new_user.role,
+        phone = new_user.phone
     )
     # return user_model
 
@@ -96,3 +113,43 @@ def login_user(db: db_dependency, form_data: Annotated[OAuth2PasswordRequestForm
     token = create_access_token(
         user.username, user.id, user.role, timedelta(minutes=(30)))
     return {'access_token': token, 'token_type': 'bearer'}
+
+
+@router.put('/edituser')
+def update_user(user : user_dependency,db : db_dependency,update_user: user_update):
+
+    if user is None:
+         raise HTTPException(status_code=401,detail='Failed Authentication')
+    
+    user= db.query(users).filter(users.id == user.get('id')).first()
+    # if user is  None:
+    #     raise HTTPException(status_code = 404 , detail='User not found')   eta lagbe na karon upore eta niye agei error deoa hoyeche
+
+    update_data = update_user.model_dump(exclude_unset=True) # sudhu oi val ke niye kaj kore jeta input e ache ,, jeta nai oita niye somossa kore na
+
+    for key , val in update_data.items():
+         if hasattr(user, key):
+            setattr(user, key, val)
+    db.commit()
+    db.refresh(user)
+    return JSONResponse(status_code=200,content={'massage' : 'User update successfully'})
+
+
+
+@router.put('/password_update')
+def update_password(user : user_dependency,db : db_dependency,update_password: pass_update):
+
+    if user is None:
+         raise HTTPException(status_code=401,detail='Failed Authentication')
+    # ailed Authentication
+    user= db.query(users).filter(users.id == user.get('id')).first()
+
+    if not  bcrypt_context.verify(update_password.curr_pass , user.hash_password):
+        raise HTTPException(status_code=401,detail='Worng password')
+    
+    user.hash_password =bcrypt_context.hash(update_password.new_pass) 
+    db.add(user)
+    db.commit()
+    return JSONResponse(status_code=200,content={'massage' : 'password updated successfully'})
+
+
